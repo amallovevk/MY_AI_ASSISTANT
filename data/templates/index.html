@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OmniAI Assistant</title>
+</head>
+<body>
+    <h1>🤖 OmniAI Assistant</h1>
+
+    <input type="text" id="input" placeholder="Ask anything...">
+    <button onclick="send()">Send</button>
+
+    <h3>Response:</h3>
+    <p id="response"></p>
+
+    <script>
+        function send() {
+            let msg = document.getElementById("input").value;
+
+            fetch("/chat", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message: msg})
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("response").innerText = data.response;
+            });
+        }
+    </script>
+</body>
+</html>
